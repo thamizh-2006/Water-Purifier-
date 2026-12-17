@@ -1,0 +1,109 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isApprovedDealer() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'dealer'
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.dealerStatus == 'approved';
+    }
+
+    function ownUser(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read: if ownUser(uid) || isAdmin();
+
+      allow create: if ownUser(uid)
+        && request.resource.data.role in ['customer', 'dealer']
+        && request.resource.data.keys().hasAll(['name', 'email', 'phone', 'role'])
+        && (
+          request.resource.data.role == 'customer'
+          || (
+            request.resource.data.role == 'dealer'
+            && request.resource.data.shopName is string
+            && request.resource.data.shopName.size() > 0
+            && request.resource.data.dealerStatus == 'pending'
+          )
+        );
+
+      allow update: if isAdmin()
+        || (
+          ownUser(uid)
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['name', 'email', 'phone', 'shopName', 'fcmToken'])
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    match /products/{productId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /wholesalePrices/{productId} {
+      allow read: if isAdmin() || isApprovedDealer();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /orders/{orderId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid);
+
+      allow create: if false;
+
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status']);
+
+      allow delete: if isAdmin();
+    }
+
+    match /serviceRequests/{requestId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid);
+
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'open'
+        && request.resource.data.keys().hasAll(['userId', 'productName', 'issue', 'slot', 'status', 'createdAt'])
+        && request.resource.data.productName is string
+        && request.resource.data.productName.size() >= 1
+        && request.resource.data.issue is string
+        && request.resource.data.issue.size() >= 10
+        && request.resource.data.issue.size() <= 500;
+
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status']);
+
+      allow delete: if isAdmin();
+    }
+
+    match /passwordResetOtps/{email} {
+      allow read, write: if false;
+    }
+
+    match /passwordResetAttempts/{key} {
+      allow read, write: if false;
+    }
+
+    match /rateLimits/{key} {
+      allow read, write: if false;
+    }
+  }
+}

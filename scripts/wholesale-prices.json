@@ -1,0 +1,222 @@
+[
+  {
+    "productId": "purifier-01",
+    "price": 10999
+  },
+  {
+    "productId": "purifier-02",
+    "price": 8499
+  },
+  {
+    "productId": "purifier-03",
+    "price": 14999
+  },
+  {
+    "productId": "purifier-04",
+    "price": 16499
+  },
+  {
+    "productId": "purifier-05",
+    "price": 17499
+  },
+  {
+    "productId": "purifier-06",
+    "price": 6799
+  },
+  {
+    "productId": "purifier-07",
+    "price": 9999
+  },
+  {
+    "productId": "purifier-08",
+    "price": 9199
+  },
+  {
+    "productId": "purifier-09",
+    "price": 21999
+  },
+  {
+    "productId": "purifier-10",
+    "price": 30999
+  },
+  {
+    "productId": "purifier-11",
+    "price": 13999
+  },
+  {
+    "productId": "dispenser-12",
+    "price": 7499
+  },
+  {
+    "productId": "dispenser-13",
+    "price": 5799
+  },
+  {
+    "productId": "dispenser-14",
+    "price": 9999
+  },
+  {
+    "productId": "dispenser-15",
+    "price": 6249
+  },
+  {
+    "productId": "dispenser-16",
+    "price": 5399
+  },
+  {
+    "productId": "dispenser-17",
+    "price": 6699
+  },
+  {
+    "productId": "dispenser-18",
+    "price": 12999
+  },
+  {
+    "productId": "dispenser-19",
+    "price": 8499
+  },
+  {
+    "productId": "dispenser-20",
+    "price": 11999
+  },
+  {
+    "productId": "dispenser-21",
+    "price": 4199
+  },
+  {
+    "productId": "dispenser-22",
+    "price": 15499
+  },
+  {
+    "productId": "pump-23",
+    "price": 2899
+  },
+  {
+    "productId": "pump-24",
+    "price": 3299
+  },
+  {
+    "productId": "pump-25",
+    "price": 2499
+  },
+  {
+    "productId": "pump-26",
+    "price": 3699
+  },
+  {
+    "productId": "pump-27",
+    "price": 2099
+  },
+  {
+    "productId": "pump-28",
+    "price": 2699
+  },
+  {
+    "productId": "pump-29",
+    "price": 4599
+  },
+  {
+    "productId": "pump-30",
+    "price": 6699
+  },
+  {
+    "productId": "pump-31",
+    "price": 2299
+  },
+  {
+    "productId": "pump-32",
+    "price": 4999
+  },
+  {
+    "productId": "pump-33",
+    "price": 3599
+  },
+  {
+    "productId": "filter-34",
+    "price": 599
+  },
+  {
+    "productId": "filter-35",
+    "price": 899
+  },
+  {
+    "productId": "filter-36",
+    "price": 1999
+  },
+  {
+    "productId": "filter-37",
+    "price": 1499
+  },
+  {
+    "productId": "filter-38",
+    "price": 1799
+  },
+  {
+    "productId": "filter-39",
+    "price": 1599
+  },
+  {
+    "productId": "filter-40",
+    "price": 1199
+  },
+  {
+    "productId": "filter-41",
+    "price": 499
+  },
+  {
+    "productId": "filter-42",
+    "price": 999
+  },
+  {
+    "productId": "filter-43",
+    "price": 1399
+  },
+  {
+    "productId": "filter-44",
+    "price": 2399
+  },
+  {
+    "productId": "spare-45",
+    "price": 449
+  },
+  {
+    "productId": "spare-46",
+    "price": 2499
+  },
+  {
+    "productId": "spare-47",
+    "price": 399
+  },
+  {
+    "productId": "spare-48",
+    "price": 549
+  },
+  {
+    "productId": "spare-49",
+    "price": 599
+  },
+  {
+    "productId": "spare-50",
+    "price": 299
+  },
+  {
+    "productId": "spare-51",
+    "price": 799
+  },
+  {
+    "productId": "spare-52",
+    "price": 999
+  },
+  {
+    "productId": "spare-53",
+    "price": 1199
+  },
+  {
+    "productId": "spare-54",
+    "price": 249
+  },
+  {
+    "productId": "spare-55",
+    "price": 699
+  }
+]
