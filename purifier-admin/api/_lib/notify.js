@@ -34,6 +34,10 @@ export async function sendOtpEmail(email, otp) {
 }
 
 export async function sendOrderEmail({ email, name, orderId, items, total, status }) {
+  if (!email || typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    console.error("EmailJS order recipient is invalid");
+    return { ok: false };
+  }
   const required = [
     "EMAILJS_SERVICE_ID",
     "EMAILJS_PUBLIC_KEY",
@@ -82,7 +86,12 @@ export async function sendOrderSms(phone, { orderId, itemCount, total, status })
   }
 
   const normalized = String(phone || "").replace(/\D/g, "");
-  if (!/^91[6-9][0-9]{9}$/.test(normalized)) {
+  let recipient;
+  if (/^[6-9][0-9]{9}$/.test(normalized)) {
+    recipient = `+91${normalized}`;
+  } else if (/^91[6-9][0-9]{9}$/.test(normalized)) {
+    recipient = `+${normalized}`;
+  } else {
     console.error("TextBee recipient number is invalid");
     return { ok: false };
   }
@@ -95,7 +104,7 @@ export async function sendOrderSms(phone, { orderId, itemCount, total, status })
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        recipients: [`+${normalized}`],
+        recipients: [recipient],
         message: `Order #${orderId.slice(0, 8)} | ${itemCount} item(s) | ₹${Number(total || 0).toLocaleString("en-IN")} | ${status}`,
       }),
     });
