@@ -45,7 +45,15 @@ export default function Login() {
         <div className="brand-mark" aria-hidden="true">
           <span />
         </div>
-        <div>
+        <div className="water-visual" aria-hidden="true">
+          <span className="water-ripple ripple-a" />
+          <span className="water-ripple ripple-b" />
+          <span className="water-ripple ripple-c" />
+          <span className="water-drop drop-a" />
+          <span className="water-drop drop-b" />
+          <span className="water-drop drop-c" />
+        </div>
+        <div className="login-brand-copy">
           <p className="brand-kicker">PureFlow</p>
           <h1>Water purifier admin</h1>
           <p>Manage orders, dealers, services, and products from one place.</p>

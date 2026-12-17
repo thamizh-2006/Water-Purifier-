@@ -1,2 +1,12 @@
 .env.seed
 scripts/.env.seed
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.jks
+*.p8
+*.key
+*firebase-adminsdk*.json
+*-firebase-adminsdk-*.json
