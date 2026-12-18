@@ -39,3 +39,19 @@ export function validateVerifyPayment(body) {
   if (!/^[a-f0-9]{64}$/i.test(body.razorpay_signature)) return "Invalid payment signature";
   return null;
 }
+
+export function validateSubmitReview(body) {
+  if (!body || typeof body !== "object") return "Invalid review request";
+  if (typeof body.productId !== "string" || !/^[A-Za-z0-9_-]{1,80}$/.test(body.productId)) {
+    return "Invalid product";
+  }
+  if (!Number.isInteger(body.rating) || body.rating < 1 || body.rating > 5) {
+    return "Choose a rating from 1 to 5 stars.";
+  }
+  if (typeof body.text !== "string") return "Review text is required.";
+  const text = body.text.trim();
+  if (text.length < 10 || text.length > 500) {
+    return "Review must be between 10 and 500 characters.";
+  }
+  return null;
+}

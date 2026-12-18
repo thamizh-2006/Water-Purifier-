@@ -131,11 +131,39 @@ export default async function handler(req, res) {
       return json(res, 400, { error: "Payment verification failed" });
     }
 
-    if (order.status !== "placed") {
-      await orderRef.update({
-        status: "placed",
-        paymentId: razorpay_payment_id,
-      });
+    const paymentStatus = await db.runTransaction(async (transaction) => {
+      const latestOrderSnapshot = await transaction.get(orderRef);
+      if (!latestOrderSnapshot.exists) return { kind: "missing" };
+      const latestOrder = latestOrderSnapshot.data();
+      if (latestOrder.status === "pending_payment") {
+        const updatedAt = new Date();
+        const historyRef = orderRef.collection("statusHistory").doc();
+        transaction.update(orderRef, {
+          status: "placed",
+          paymentId: razorpay_payment_id,
+          updatedAt,
+        });
+        transaction.set(historyRef, {
+          status: "placed",
+          updatedAt,
+          actorUid: decoded.uid,
+          source: "payment",
+        });
+        return { kind: "updated", status: "placed" };
+      }
+
+      if (
+        latestOrder.paymentId === razorpay_payment_id
+        || (latestOrder.status === "placed" && !latestOrder.paymentId)
+      ) {
+        return { kind: "already-verified", status: latestOrder.status };
+      }
+
+      return { kind: "conflict", status: latestOrder.status };
+    });
+    if (paymentStatus.kind === "missing") return json(res, 404, { error: "Order not found" });
+    if (paymentStatus.kind === "conflict") {
+      return json(res, 409, { error: "This order can no longer be completed with that payment." });
     }
 
     const profileSnap = await db.collection("users").doc(decoded.uid).get();
@@ -147,7 +175,7 @@ export default async function handler(req, res) {
     };
     await sendNotifications(db, orderId, order, notificationProfile);
 
-    return json(res, 200, { status: "placed", orderId });
+    return json(res, 200, { status: paymentStatus.status, orderId });
   } catch (error) {
     if (error?.status) return json(res, error.status, { error: error.message });
     console.error("verify-payment failed");

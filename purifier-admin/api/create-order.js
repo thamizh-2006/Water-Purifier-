@@ -96,7 +96,10 @@ export default async function handler(req, res) {
       return json(res, 502, { error: "Could not create payment order" });
     }
 
-    const orderRef = await db.collection("orders").add({
+    const orderRef = db.collection("orders").doc();
+    const createdAt = new Date();
+    const batch = db.batch();
+    batch.set(orderRef, {
       userId: decoded.uid,
       role,
       items: pricedItems,
@@ -107,8 +110,15 @@ export default async function handler(req, res) {
       razorpayOrderId: razorpayOrder.id,
       paymentId: "",
       status: "pending_payment",
-      createdAt: new Date(),
+      createdAt,
+      updatedAt: createdAt,
     });
+    batch.set(orderRef.collection("statusHistory").doc(), {
+      status: "pending_payment",
+      updatedAt: createdAt,
+      source: "system",
+    });
+    await batch.commit();
 
     return json(res, 200, {
       orderId: orderRef.id,
