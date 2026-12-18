@@ -1,3 +1,35 @@
+const RETRYABLE_ATTEMPTS = 3;
+
+function delay(milliseconds) {
+  return new Promise((resolve) => setTimeout(resolve, milliseconds));
+}
+
+async function requestWithRetry(url, options) {
+  let lastError;
+  for (let attempt = 0; attempt < RETRYABLE_ATTEMPTS; attempt += 1) {
+    try {
+      const response = await fetch(url, options);
+      if (
+        attempt < RETRYABLE_ATTEMPTS - 1
+        && (response.status === 429 || response.status >= 500)
+      ) {
+        const retryAfter = Number(response.headers.get("retry-after"));
+        await response.text().catch(() => "");
+        await delay(Number.isFinite(retryAfter) && retryAfter > 0
+          ? Math.min(retryAfter * 1000, 3000)
+          : 500 * (attempt + 1));
+        continue;
+      }
+      return response;
+    } catch (error) {
+      lastError = error;
+      if (attempt === RETRYABLE_ATTEMPTS - 1) throw error;
+      await delay(500 * (attempt + 1));
+    }
+  }
+  throw lastError || new Error("Notification request failed.");
+}
+
 async function providerFailure(response, provider, sensitiveValues = []) {
   const body = (await response.text()).slice(0, 500);
   let safeBody = body
@@ -53,7 +85,7 @@ export async function sendOtpEmail(email, otp) {
 export async function sendOrderEmail({ email, name, orderId, items, total, status }) {
   if (!email || typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     console.error("EmailJS order recipient is invalid");
-    return { ok: false };
+    return { ok: false, reason: "invalid_recipient" };
   }
   const required = [
     "EMAILJS_SERVICE_ID",
@@ -62,12 +94,14 @@ export async function sendOrderEmail({ email, name, orderId, items, total, statu
     "EMAILJS_ORDER_TEMPLATE_ID",
   ];
   if (required.some((name) => !process.env[name])) {
-    console.error("EmailJS order configuration is incomplete");
-    return { ok: false };
+    console.error("EmailJS order configuration is incomplete", {
+      missing: required.filter((name) => !process.env[name]),
+    });
+    return { ok: false, reason: "not_configured" };
   }
 
   try {
-    const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+    const response = await requestWithRetry("https://api.emailjs.com/api/v1.0/email/send", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -87,19 +121,21 @@ export async function sendOrderEmail({ email, name, orderId, items, total, statu
     });
     if (!response.ok) {
       await providerFailure(response, "EmailJS order");
-      return { ok: false };
+      return { ok: false, reason: "provider_rejected" };
     }
     return { ok: true };
-  } catch {
-    console.error("EmailJS order delivery request failed");
-    return { ok: false };
+  } catch (error) {
+    console.error("EmailJS order delivery request failed", {
+      name: error?.name || "Error",
+    });
+    return { ok: false, reason: "network_error" };
   }
 }
 
 export async function sendOrderSms(phone, { orderId, itemCount, total, status }) {
   if (!process.env.TEXTBEE_API_KEY) {
-    console.error("TextBee configuration is incomplete");
-    return { ok: false };
+    console.error("TextBee configuration is incomplete", { missing: ["TEXTBEE_API_KEY"] });
+    return { ok: false, reason: "not_configured" };
   }
 
   const normalized = String(phone || "").replace(/\D/g, "");
@@ -110,11 +146,11 @@ export async function sendOrderSms(phone, { orderId, itemCount, total, status })
     recipient = `+${normalized}`;
   } else {
     console.error("TextBee recipient number is invalid");
-    return { ok: false };
+    return { ok: false, reason: "invalid_recipient" };
   }
 
   try {
-    const response = await fetch("https://api.textbee.dev/api/v1/gateway/send-sms", {
+    const response = await requestWithRetry("https://api.textbee.dev/api/v1/gateway/send-sms", {
       method: "POST",
       headers: {
         "x-api-key": process.env.TEXTBEE_API_KEY,
@@ -127,11 +163,13 @@ export async function sendOrderSms(phone, { orderId, itemCount, total, status })
     });
     if (!response.ok) {
       await providerFailure(response, "TextBee order");
-      return { ok: false };
+      return { ok: false, reason: "provider_rejected" };
     }
     return { ok: true };
-  } catch {
-    console.error("TextBee order delivery request failed");
-    return { ok: false };
+  } catch (error) {
+    console.error("TextBee order delivery request failed", {
+      name: error?.name || "Error",
+    });
+    return { ok: false, reason: "network_error" };
   }
 }

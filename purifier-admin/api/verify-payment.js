@@ -8,27 +8,73 @@ import { sendOrderEmail, sendOrderSms } from "./_lib/notify.js";
 async function claimNotification(db, orderRef, channel) {
   return db.runTransaction(async (transaction) => {
     const snapshot = await transaction.get(orderRef);
-    if (!snapshot.exists) return false;
+    if (!snapshot.exists) return { claimed: false, status: "order_missing" };
     const channelState = snapshot.data()?.notificationChannels?.[channel];
-    const state = typeof channelState === "object" ? channelState.status : channelState;
-    const updatedAt = typeof channelState === "object" ? Number(channelState.updatedAt || 0) : 0;
-    if (state === "sent") return false;
-    if (state === "sending" && (Date.now() - updatedAt) < 5 * 60 * 1000) return false;
+    const state = channelState && typeof channelState === "object" ? channelState.status : channelState;
+    const updatedAt = channelState && typeof channelState === "object"
+      ? Number(channelState.updatedAt || 0)
+      : 0;
+    if (state === "sent") return { claimed: false, status: "sent" };
+    if (state === "sending" && (Date.now() - updatedAt) < 5 * 60 * 1000) {
+      return { claimed: false, status: "sending" };
+    }
     transaction.set(orderRef, {
       notificationChannels: {
-        [channel]: { status: "sending", updatedAt: Date.now() },
+        [channel]: { status: "sending", updatedAt: Date.now(), reason: null },
       },
     }, { merge: true });
-    return true;
+    return { claimed: true, status: "sending" };
   });
 }
 
-async function finishNotification(orderRef, channel, sent) {
+async function finishNotification(orderRef, channel, result) {
   await orderRef.set({
     notificationChannels: {
-      [channel]: { status: sent ? "sent" : "failed", updatedAt: Date.now() },
+      [channel]: {
+        status: result.ok ? "sent" : "failed",
+        updatedAt: Date.now(),
+        reason: result.reason || null,
+      },
     },
   }, { merge: true });
+}
+
+async function sendChannelNotification(db, orderRef, channel, send) {
+  let claim;
+  try {
+    claim = await claimNotification(db, orderRef, channel);
+  } catch (error) {
+    console.error("Order notification claim failed", {
+      channel,
+      code: error?.code || "unknown",
+    });
+    return { status: "failed", reason: "status_write_failed" };
+  }
+  if (!claim.claimed) return { status: claim.status };
+
+  let result;
+  try {
+    result = await send();
+  } catch (error) {
+    console.error("Order notification provider threw", {
+      channel,
+      name: error?.name || "Error",
+    });
+    result = { ok: false, reason: "provider_error" };
+  }
+
+  try {
+    await finishNotification(orderRef, channel, result);
+  } catch (error) {
+    console.error("Order notification result could not be saved", {
+      channel,
+      code: error?.code || "unknown",
+    });
+  }
+  return {
+    status: result.ok ? "sent" : "failed",
+    ...(result.reason ? { reason: result.reason } : {}),
+  };
 }
 
 async function sendNotifications(db, orderId, order, profile) {
@@ -38,43 +84,43 @@ async function sendNotifications(db, orderId, order, profile) {
     .join(", ");
   const itemCount = (order.items || []).reduce((sum, item) => sum + Number(item.qty || 0), 0);
 
-  if (await claimNotification(db, orderRef, "email")) {
-    const result = await sendOrderEmail({
+  const [email, sms] = await Promise.all([
+    sendChannelNotification(db, orderRef, "email", () => sendOrderEmail({
       email: profile?.email,
       name: profile?.name,
       orderId,
       items: itemsText || "Order items",
       total: order.total,
       status: "placed",
-    });
-    await finishNotification(orderRef, "email", result.ok);
-  }
-
-  if (await claimNotification(db, orderRef, "sms")) {
-    const result = await sendOrderSms(profile?.phone, {
+    })),
+    sendChannelNotification(db, orderRef, "sms", () => sendOrderSms(profile?.phone, {
       orderId,
       itemCount,
       total: order.total,
       status: "placed",
+    })),
+  ]);
+
+  let fcm = { status: "not_configured" };
+  if (profile?.fcmToken) {
+    fcm = await sendChannelNotification(db, orderRef, "fcm", async () => {
+      try {
+        await getAdminApp().messaging().send({
+          token: profile.fcmToken,
+          notification: {
+            title: "Payment successful",
+            body: `Order #${orderId.slice(0, 8)} placed.`,
+          },
+        });
+        return { ok: true };
+      } catch {
+        console.error("FCM order notification failed");
+        return { ok: false, reason: "provider_rejected" };
+      }
     });
-    await finishNotification(orderRef, "sms", result.ok);
   }
 
-  if (profile?.fcmToken && await claimNotification(db, orderRef, "fcm")) {
-    try {
-      await getAdminApp().messaging().send({
-        token: profile.fcmToken,
-        notification: {
-          title: "Payment successful",
-          body: `Order #${orderId.slice(0, 8)} placed.`,
-        },
-      });
-      await finishNotification(orderRef, "fcm", true);
-    } catch {
-      console.error("FCM order notification failed");
-      await finishNotification(orderRef, "fcm", false);
-    }
-  }
+  return { email, sms, fcm };
 }
 
 export default async function handler(req, res) {
@@ -173,9 +219,9 @@ export default async function handler(req, res) {
       email: profile.email || decoded.email,
       phone: profile.phone || decoded.phone_number,
     };
-    await sendNotifications(db, orderId, order, notificationProfile);
+    const notifications = await sendNotifications(db, orderId, order, notificationProfile);
 
-    return json(res, 200, { status: paymentStatus.status, orderId });
+    return json(res, 200, { status: paymentStatus.status, orderId, notifications });
   } catch (error) {
     if (error?.status) return json(res, error.status, { error: error.message });
     console.error("verify-payment failed");
