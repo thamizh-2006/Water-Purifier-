@@ -19,6 +19,12 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.dealerStatus == 'approved';
     }
 
+    function validOrderStatus(status) {
+      return status in [
+        'pending_payment', 'placed', 'confirmed', 'shipped', 'delivered', 'cancelled'
+      ];
+    }
+
     function ownUser(uid) {
       return signedIn() && request.auth.uid == uid;
     }
@@ -115,9 +121,7 @@ service cloud.firestore {
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys()
           .hasOnly(['status', 'updatedAt'])
-        && request.resource.data.status in [
-          'pending_payment', 'placed', 'confirmed', 'shipped', 'delivered', 'cancelled'
-        ]
+        && validOrderStatus(request.resource.data.status)
         && request.resource.data.updatedAt is timestamp;
 
       allow delete: if isAdmin();
@@ -128,7 +132,18 @@ service cloud.firestore {
             signedIn()
             && get(/databases/$(database)/documents/orders/$(orderId)).data.userId == request.auth.uid
           );
-        allow write: if false;
+        allow create: if isAdmin()
+          && request.resource.data.keys().hasOnly(['status', 'updatedAt', 'actorUid', 'source'])
+          && request.resource.data.keys().hasAll(['status', 'updatedAt', 'actorUid', 'source'])
+          && validOrderStatus(request.resource.data.status)
+          && request.resource.data.updatedAt is timestamp
+          && request.resource.data.actorUid == request.auth.uid
+          && request.resource.data.source == 'admin'
+          && getAfter(/databases/$(database)/documents/orders/$(orderId)).data.status
+            == request.resource.data.status
+          && getAfter(/databases/$(database)/documents/orders/$(orderId)).data.updatedAt
+            == request.resource.data.updatedAt;
+        allow update, delete: if false;
       }
     }
 
