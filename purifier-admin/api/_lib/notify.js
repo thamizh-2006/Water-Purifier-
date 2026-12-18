@@ -1,3 +1,20 @@
+async function providerFailure(response, provider, sensitiveValues = []) {
+  const body = (await response.text()).slice(0, 500);
+  let safeBody = body
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email]")
+    .replace(/\+?\d[\d\s().-]{7,}\d/g, "[phone]")
+    .replace(/("(?:accessToken|api[_-]?key|token|secret|otp)"\s*:\s*")[^"]*"/gi, '$1[redacted]"')
+    .replace(/\b(?:Bearer\s+)?[A-Za-z0-9_-]{32,}\b/g, "[redacted]");
+  for (const value of sensitiveValues) {
+    if (value) safeBody = safeBody.replaceAll(String(value), "[redacted]");
+  }
+  console.error(`${provider} delivery failed`, {
+    status: response.status,
+    statusText: response.statusText,
+    detail: safeBody || undefined,
+  });
+}
+
 export async function sendOtpEmail(email, otp) {
   const required = [
     "EMAILJS_SERVICE_ID",
@@ -23,7 +40,7 @@ export async function sendOtpEmail(email, otp) {
       }),
     });
     if (!response.ok) {
-      console.error("EmailJS OTP delivery failed", { status: response.status });
+      await providerFailure(response, "EmailJS OTP", [otp]);
       return { ok: false };
     }
     return { ok: true };
@@ -69,7 +86,7 @@ export async function sendOrderEmail({ email, name, orderId, items, total, statu
       }),
     });
     if (!response.ok) {
-      console.error("EmailJS order delivery failed", { status: response.status });
+      await providerFailure(response, "EmailJS order");
       return { ok: false };
     }
     return { ok: true };
@@ -109,7 +126,7 @@ export async function sendOrderSms(phone, { orderId, itemCount, total, status })
       }),
     });
     if (!response.ok) {
-      console.error("TextBee order delivery failed", { status: response.status });
+      await providerFailure(response, "TextBee order");
       return { ok: false };
     }
     return { ok: true };

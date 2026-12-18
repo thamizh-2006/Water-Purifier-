@@ -5,15 +5,18 @@ import { applyCors, consumeFirestoreRateLimit, clientIp, json } from "./_lib/sec
 import { validateVerifyPayment } from "./_lib/validation.js";
 import { sendOrderEmail, sendOrderSms } from "./_lib/notify.js";
 
-async function claimNotification(orderRef, channel) {
-  return orderRef.firestore.runTransaction(async (transaction) => {
+async function claimNotification(db, orderRef, channel) {
+  return db.runTransaction(async (transaction) => {
     const snapshot = await transaction.get(orderRef);
     if (!snapshot.exists) return false;
-    const state = snapshot.data()?.notificationChannels?.[channel];
-    if (state === "sent" || state === "sending") return false;
+    const channelState = snapshot.data()?.notificationChannels?.[channel];
+    const state = typeof channelState === "object" ? channelState.status : channelState;
+    const updatedAt = typeof channelState === "object" ? Number(channelState.updatedAt || 0) : 0;
+    if (state === "sent") return false;
+    if (state === "sending" && (Date.now() - updatedAt) < 5 * 60 * 1000) return false;
     transaction.set(orderRef, {
       notificationChannels: {
-        [channel]: "sending",
+        [channel]: { status: "sending", updatedAt: Date.now() },
       },
     }, { merge: true });
     return true;
@@ -23,7 +26,7 @@ async function claimNotification(orderRef, channel) {
 async function finishNotification(orderRef, channel, sent) {
   await orderRef.set({
     notificationChannels: {
-      [channel]: sent ? "sent" : "failed",
+      [channel]: { status: sent ? "sent" : "failed", updatedAt: Date.now() },
     },
   }, { merge: true });
 }
@@ -35,7 +38,7 @@ async function sendNotifications(db, orderId, order, profile) {
     .join(", ");
   const itemCount = (order.items || []).reduce((sum, item) => sum + Number(item.qty || 0), 0);
 
-  if (await claimNotification(orderRef, "email")) {
+  if (await claimNotification(db, orderRef, "email")) {
     const result = await sendOrderEmail({
       email: profile?.email,
       name: profile?.name,
@@ -47,7 +50,7 @@ async function sendNotifications(db, orderId, order, profile) {
     await finishNotification(orderRef, "email", result.ok);
   }
 
-  if (await claimNotification(orderRef, "sms")) {
+  if (await claimNotification(db, orderRef, "sms")) {
     const result = await sendOrderSms(profile?.phone, {
       orderId,
       itemCount,
@@ -57,7 +60,7 @@ async function sendNotifications(db, orderId, order, profile) {
     await finishNotification(orderRef, "sms", result.ok);
   }
 
-  if (profile?.fcmToken && await claimNotification(orderRef, "fcm")) {
+  if (profile?.fcmToken && await claimNotification(db, orderRef, "fcm")) {
     try {
       await getAdminApp().messaging().send({
         token: profile.fcmToken,
@@ -136,7 +139,13 @@ export default async function handler(req, res) {
     }
 
     const profileSnap = await db.collection("users").doc(decoded.uid).get();
-    await sendNotifications(db, orderId, order, profileSnap.data());
+    const profile = profileSnap.exists ? profileSnap.data() : {};
+    const notificationProfile = {
+      ...profile,
+      email: profile.email || decoded.email,
+      phone: profile.phone || decoded.phone_number,
+    };
+    await sendNotifications(db, orderId, order, notificationProfile);
 
     return json(res, 200, { status: "placed", orderId });
   } catch (error) {

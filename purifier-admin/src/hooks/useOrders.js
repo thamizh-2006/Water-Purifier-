@@ -1,16 +1,20 @@
 import { useEffect, useRef, useState } from "react";
-import { collection, onSnapshot } from "firebase/firestore";
+import { collection, doc, getDoc, onSnapshot } from "firebase/firestore";
 import { db } from "../firebase";
 
 export function useOrders() {
   const [orders, setOrders] = useState([]);
+  const [customerProfiles, setCustomerProfiles] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [customerError, setCustomerError] = useState("");
   const [newOrderIds, setNewOrderIds] = useState([]);
   const knownIds = useRef(null);
+  const requestedProfileIds = useRef(new Set());
 
   useEffect(() => {
     const ordersQuery = collection(db, "orders");
+    let active = true;
 
     const unsubscribe = onSnapshot(
       ordersQuery,
@@ -54,6 +58,30 @@ export function useOrders() {
         setOrders(nextOrders);
         setLoading(false);
         setError("");
+
+        const missingProfileIds = [...new Set(
+          nextOrders.map((order) => order.userId).filter(Boolean)
+        )].filter((uid) => !requestedProfileIds.current.has(uid));
+        missingProfileIds.forEach((uid) => requestedProfileIds.current.add(uid));
+
+        if (missingProfileIds.length) {
+          Promise.all(missingProfileIds.map(async (uid) => {
+            const profileSnapshot = await getDoc(doc(db, "users", uid));
+            return [uid, profileSnapshot.exists() ? profileSnapshot.data() : null];
+          }))
+            .then((entries) => {
+              if (!active) return;
+              setCustomerProfiles((current) => ({
+                ...current,
+                ...Object.fromEntries(entries),
+              }));
+              setCustomerError("");
+            })
+            .catch(() => {
+              missingProfileIds.forEach((uid) => requestedProfileIds.current.delete(uid));
+              if (active) setCustomerError("Some customer details could not be loaded. Refresh to try again.");
+            });
+        }
       },
       (snapshotError) => {
         setError(snapshotError.message || "Unable to load orders.");
@@ -61,8 +89,11 @@ export function useOrders() {
       }
     );
 
-    return unsubscribe;
+    return () => {
+      active = false;
+      unsubscribe();
+    };
   }, []);
 
-  return { orders, loading, error, newOrderIds };
+  return { orders, customerProfiles, loading, error, customerError, newOrderIds };
 }

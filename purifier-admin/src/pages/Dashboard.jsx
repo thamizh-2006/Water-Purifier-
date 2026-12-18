@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { collection, onSnapshot } from "firebase/firestore";
 import { db } from "../firebase";
+import { ORDER_STATUSES } from "../services/orderService";
+
+const statusColors = ["#3978c5", "#e7a43a", "#62748b", "#28a879", "#49a9c8", "#db6670"];
 
 export default function Dashboard() {
   const [counts, setCounts] = useState({ orders: 0, dealers: 0, services: 0, products: 0 });
@@ -9,7 +12,7 @@ export default function Dashboard() {
   const [openServices, setOpenServices] = useState(0);
   const [weeklyOrders, setWeeklyOrders] = useState([0, 0, 0, 0, 0, 0, 0]);
   const [recentOrders, setRecentOrders] = useState([]);
-  const [statusCounts, setStatusCounts] = useState({ placed: 0, pending: 0, shipped: 0, delivered: 0 });
+  const [statusCounts, setStatusCounts] = useState({});
   const [bannerRipples, setBannerRipples] = useState([]);
 
   useEffect(() => {
@@ -34,12 +37,11 @@ export default function Dashboard() {
                 return dateB - dateA;
               });
             setRecentOrders(sorted.slice(0, 5));
-            setStatusCounts({
-              placed: sorted.filter((item) => item.status === "placed").length,
-              pending: sorted.filter((item) => item.status === "pending_payment").length,
-              shipped: sorted.filter((item) => item.status === "shipped").length,
-              delivered: sorted.filter((item) => item.status === "delivered").length,
-            });
+            setStatusCounts(sorted.reduce((counts, item) => {
+              const status = item.status || "pending_payment";
+              counts[status] = (counts[status] || 0) + 1;
+              return counts;
+            }, {}));
             const buckets = [0, 0, 0, 0, 0, 0, 0];
             const now = Date.now();
             orderDocs.forEach((item) => {
@@ -84,8 +86,14 @@ export default function Dashboard() {
       currency: "INR",
       maximumFractionDigits: 0,
     }).format(value);
-  const totalStatuses = Object.values(statusCounts).reduce((sum, value) => sum + value, 0) || 1;
-  const completion = Math.round((statusCounts.delivered / totalStatuses) * 100);
+  const allStatuses = [...new Set([...ORDER_STATUSES, ...Object.keys(statusCounts)])];
+  const totalStatuses = Object.values(statusCounts).reduce((sum, value) => sum + value, 0);
+  let statusProgress = 0;
+  const statusGradient = allStatuses.map((status, index) => {
+    const start = statusProgress;
+    statusProgress += totalStatuses ? (statusCounts[status] || 0) / totalStatuses * 100 : 0;
+    return `${statusColors[index % statusColors.length]} ${start}% ${statusProgress}%`;
+  }).join(", ");
   const formatOrderDate = (value) => {
     if (!value) return "Recently";
     let date;
@@ -117,7 +125,6 @@ export default function Dashboard() {
           <p className="eyebrow">Control center</p>
           <h1>Dashboard</h1>
         </div>
-        <div className="header-status"><span /> Live</div>
       </header>
 
       <section className="welcome-banner" onMouseMove={createBannerRipple}>
@@ -188,38 +195,31 @@ export default function Dashboard() {
           </div>
         </section>
 
-        <aside className="operations-column">
           <section className="progress-card">
             <div className="section-heading">
               <div>
-                <p>Fulfillment</p>
-                <h2>Order progress</h2>
+                <p>Orders</p>
+                <h2>Status breakdown</h2>
               </div>
-              <span className="period-chip">Today</span>
+              <span className="period-chip">{totalStatuses} total</span>
             </div>
-            <div className="progress-ring" style={{ "--progress": `${completion * 3.6}deg` }}>
-              <div><strong>{completion}%</strong><span>Delivered</span></div>
+            <div
+              className="progress-ring status-ring"
+              style={{ background: totalStatuses ? `conic-gradient(${statusGradient})` : "var(--surface-soft)" }}
+              aria-label={`Order status distribution for ${totalStatuses} orders`}
+            >
+              <div><strong>{totalStatuses}</strong><span>Orders</span></div>
             </div>
             <div className="progress-legend">
-              <span><i className="legend-blue" /> Delivered <strong>{statusCounts.delivered}</strong></span>
-              <span><i className="legend-sky" /> In progress <strong>{statusCounts.placed + statusCounts.shipped}</strong></span>
+              {allStatuses.map((status, index) => (
+                <span key={status}>
+                  <i style={{ backgroundColor: statusColors[index % statusColors.length] }} />
+                  {formatStatus(status)}
+                  <strong>{statusCounts[status] || 0}</strong>
+                </span>
+              ))}
             </div>
           </section>
-
-          <section className="agenda-card">
-            <div className="section-heading">
-              <div>
-                <p>Today</p>
-                <h2>Operations</h2>
-              </div>
-            </div>
-            <div className="agenda-list">
-              <div><span className="agenda-time">09:00</span><span><strong>Dealer approvals</strong><small>{pendingDealers} awaiting review</small></span></div>
-              <div><span className="agenda-time">12:30</span><span><strong>Service requests</strong><small>{openServices} currently open</small></span></div>
-              <div><span className="agenda-time">16:00</span><span><strong>Catalog review</strong><small>{counts.products} active products</small></span></div>
-            </div>
-          </section>
-        </aside>
       </div>
 
       <section className="recent-card">
