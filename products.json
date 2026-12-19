@@ -1,0 +1,442 @@
+[
+  {
+    "productId": "P001",
+    "name": "AquaPure RO+UV 8L Wall Mount Purifier",
+    "category": "Purifier",
+    "description": "8-litre RO plus UV purifier with 7-stage filtration for everyday home use.",
+    "retailPrice": 14999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651753/products/P001.png"
+  },
+  {
+    "productId": "P002",
+    "name": "AquaPure RO+UV+UF 10L Purifier",
+    "category": "Purifier",
+    "description": "10-litre RO, UV and UF purifier built for hard borewell and municipal water.",
+    "retailPrice": 16999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797650967/products/P002.png"
+  },
+  {
+    "productId": "P003",
+    "name": "AquaPure RO+UV TDS Controller 7L",
+    "category": "Purifier",
+    "description": "7-litre purifier with an adjustable TDS controller to keep natural minerals.",
+    "retailPrice": 12999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651090/products/P003.png"
+  },
+  {
+    "productId": "P004",
+    "name": "AquaPure Copper+ RO 9L Purifier",
+    "category": "Purifier",
+    "description": "9-litre RO purifier with a copper infusion stage and a stainless steel tank.",
+    "retailPrice": 18499,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651120/products/P004.png"
+  },
+  {
+    "productId": "P005",
+    "name": "AquaPure UV+UF Gravity Purifier 10L",
+    "category": "Purifier",
+    "description": "10-litre gravity purifier that needs no electricity or water pressure.",
+    "retailPrice": 4999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651787/products/P005.png"
+  },
+  {
+    "productId": "P006",
+    "name": "AquaPure Under-Sink RO 12L Purifier",
+    "category": "Purifier",
+    "description": "Space-saving under-sink RO purifier with a 12-litre storage tank.",
+    "retailPrice": 21999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651791/products/P006.png"
+  },
+  {
+    "productId": "P007",
+    "name": "AquaPure Compact RO 6L Purifier",
+    "category": "Purifier",
+    "description": "Compact 6-litre RO purifier for small kitchens and rented homes.",
+    "retailPrice": 10999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651794/products/P007.png"
+  },
+  {
+    "productId": "P008",
+    "name": "AquaPure Smart RO 10L with Display",
+    "category": "Purifier",
+    "description": "10-litre RO purifier with a digital display for filter life and TDS.",
+    "retailPrice": 24999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651798/products/P008.png"
+  },
+  {
+    "productId": "P009",
+    "name": "AquaPure Alkaline RO 9L Purifier",
+    "category": "Purifier",
+    "description": "9-litre RO purifier with an alkaline mineral stage for balanced taste.",
+    "retailPrice": 19999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651803/products/P009.png"
+  },
+  {
+    "productId": "P010",
+    "name": "AquaPure Commercial RO 25 LPH",
+    "category": "Purifier",
+    "description": "25 litres per hour commercial RO plant for shops, clinics and small offices.",
+    "retailPrice": 38999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651809/products/P010.png"
+  },
+  {
+    "productId": "P011",
+    "name": "AquaPure Commercial RO 50 LPH",
+    "category": "Purifier",
+    "description": "50 litres per hour commercial RO plant for schools, cafes and workshops.",
+    "retailPrice": 54999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651814/products/P011.png"
+  },
+  {
+    "productId": "P012",
+    "name": "AquaPure Mineral+ RO 8L Purifier",
+    "category": "Purifier",
+    "description": "8-litre RO purifier with a mineral cartridge for better taste.",
+    "retailPrice": 15999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651191/products/P012.png"
+  },
+  {
+    "productId": "P013",
+    "name": "AquaPure Hot and Cold Floor Dispenser",
+    "category": "Dispenser",
+    "description": "Floor-standing dispenser with hot and cold water for 20-litre bottles.",
+    "retailPrice": 11999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651200/products/P013.png"
+  },
+  {
+    "productId": "P014",
+    "name": "AquaPure Top-Loading Bottle Dispenser",
+    "category": "Dispenser",
+    "description": "Top-loading dispenser with a simple tap and sturdy plastic body.",
+    "retailPrice": 7999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651220/products/P014.png"
+  },
+  {
+    "productId": "P015",
+    "name": "AquaPure Hot, Normal and Cold Dispenser",
+    "category": "Dispenser",
+    "description": "Three-temperature floor dispenser with a child safety lock on the hot tap.",
+    "retailPrice": 12999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651267/products/P015.png"
+  },
+  {
+    "productId": "P016",
+    "name": "AquaPure Tabletop Hot and Cold Dispenser",
+    "category": "Dispenser",
+    "description": "Compact tabletop dispenser for small offices and bedrooms.",
+    "retailPrice": 6499,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651270/products/P016.png"
+  },
+  {
+    "productId": "P017",
+    "name": "AquaPure Bottom-Loading Dispenser",
+    "category": "Dispenser",
+    "description": "Bottom-loading dispenser, so the heavy bottle never has to be lifted.",
+    "retailPrice": 14999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651282/products/P017.png"
+  },
+  {
+    "productId": "P018",
+    "name": "AquaPure Countertop Hot and Normal Dispenser",
+    "category": "Dispenser",
+    "description": "Countertop dispenser with hot and normal water for tea and instant food.",
+    "retailPrice": 4999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651286/products/P018.png"
+  },
+  {
+    "productId": "P019",
+    "name": "AquaPure Compressor Cooling Dispenser",
+    "category": "Dispenser",
+    "description": "Compressor-cooled dispenser for chilled water even in summer.",
+    "retailPrice": 18999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651289/products/P019.png"
+  },
+  {
+    "productId": "P020",
+    "name": "AquaPure Under-Counter Filtered Dispenser",
+    "category": "Dispenser",
+    "description": "Under-counter dispenser with a built-in filter and a slim front tap.",
+    "retailPrice": 16499,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651292/products/P020.png"
+  },
+  {
+    "productId": "P021",
+    "name": "AquaPure 0.5 HP Self-Priming Pump",
+    "category": "Pump",
+    "description": "0.5 HP monoblock self-priming pump for house water supply.",
+    "retailPrice": 4999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651305/products/P021.png"
+  },
+  {
+    "productId": "P022",
+    "name": "AquaPure 1 HP Centrifugal Pump",
+    "category": "Pump",
+    "description": "1 HP centrifugal pump for overhead tanks and garden use.",
+    "retailPrice": 6999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651819/products/P022.png"
+  },
+  {
+    "productId": "P023",
+    "name": "AquaPure 1 HP Borewell Submersible Pump",
+    "category": "Pump",
+    "description": "1 HP submersible pump for deep borewells with a copper winding motor.",
+    "retailPrice": 12999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651824/products/P023.png"
+  },
+  {
+    "productId": "P024",
+    "name": "AquaPure 0.5 HP Shallow Well Pump",
+    "category": "Pump",
+    "description": "0.5 HP shallow well pump for open wells and sumps.",
+    "retailPrice": 4499,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651360/products/P024.png"
+  },
+  {
+    "productId": "P025",
+    "name": "AquaPure 0.25 HP Booster Pump",
+    "category": "Pump",
+    "description": "Quiet booster pump that improves low water pressure in bathrooms.",
+    "retailPrice": 5499,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651368/products/P025.png"
+  },
+  {
+    "productId": "P026",
+    "name": "AquaPure RO Booster Pump 24V",
+    "category": "Pump",
+    "description": "24V diaphragm booster pump that replaces a failed pump in RO purifiers.",
+    "retailPrice": 1899,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651380/products/P026.png"
+  },
+  {
+    "productId": "P027",
+    "name": "AquaPure 1.5 HP Jet Pump",
+    "category": "Pump",
+    "description": "1.5 HP jet pump for higher lift and steady flow.",
+    "retailPrice": 9999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651384/products/P027.png"
+  },
+  {
+    "productId": "P028",
+    "name": "AquaPure 1 HP Openwell Submersible Pump",
+    "category": "Pump",
+    "description": "1 HP openwell submersible pump for wells and storage tanks.",
+    "retailPrice": 7499,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651392/products/P028.png"
+  },
+  {
+    "productId": "P029",
+    "name": "AquaPure 1 HP Pressure Booster Pump",
+    "category": "Pump",
+    "description": "1 HP pressure booster for apartments and multi-storey homes.",
+    "retailPrice": 8999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651400/products/P029.png"
+  },
+  {
+    "productId": "P030",
+    "name": "Sediment Filter Cartridge 10 inch",
+    "category": "Filter",
+    "description": "Removes sand, silt and rust particles before water reaches the RO membrane.",
+    "retailPrice": 299,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651404/products/P030.png"
+  },
+  {
+    "productId": "P031",
+    "name": "Carbon Block Filter Cartridge 10 inch",
+    "category": "Filter",
+    "description": "Reduces chlorine, odour and bad taste from water.",
+    "retailPrice": 449,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651408/products/P031.png"
+  },
+  {
+    "productId": "P032",
+    "name": "RO Membrane 80 GPD",
+    "category": "RO Membrane",
+    "description": "80 GPD RO membrane for domestic purifiers.",
+    "retailPrice": 1799,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651414/products/P032.png"
+  },
+  {
+    "productId": "P033",
+    "name": "RO Membrane 100 GPD",
+    "category": "RO Membrane",
+    "description": "100 GPD RO membrane for higher output household purifiers.",
+    "retailPrice": 2199,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651427/products/P033.png"
+  },
+  {
+    "productId": "P034",
+    "name": "UF Membrane Cartridge",
+    "category": "Filter",
+    "description": "Ultrafiltration membrane for gravity and UV+UF purifiers.",
+    "retailPrice": 1299,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651429/products/P034.png"
+  },
+  {
+    "productId": "P035",
+    "name": "UV Lamp 6W",
+    "category": "Filter",
+    "description": "6W replacement UV lamp for purifiers with a UV stage.",
+    "retailPrice": 599,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651432/products/P035.png"
+  },
+  {
+    "productId": "P036",
+    "name": "UV Chamber Assembly",
+    "category": "Filter",
+    "description": "Complete UV chamber with a lamp holder and a quartz sleeve.",
+    "retailPrice": 1499,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651435/products/P036.png"
+  },
+  {
+    "productId": "P037",
+    "name": "Whole-House Sediment Filter Housing",
+    "category": "Filter",
+    "description": "Big-blue style housing that protects the full home plumbing line.",
+    "retailPrice": 3999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651459/products/P037.png"
+  },
+  {
+    "productId": "P038",
+    "name": "Inline Carbon Filter",
+    "category": "Filter",
+    "description": "Inline post-carbon filter that polishes taste before the tap.",
+    "retailPrice": 349,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651467/products/P038.png"
+  },
+  {
+    "productId": "P039",
+    "name": "Mineral Cartridge",
+    "category": "Filter",
+    "description": "Adds essential minerals back after RO filtration.",
+    "retailPrice": 799,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651470/products/P039.png"
+  },
+  {
+    "productId": "P040",
+    "name": "Spin Pre-Filter",
+    "category": "Filter",
+    "description": "Washable spin pre-filter that protects pumps and purifiers from large dirt.",
+    "retailPrice": 999,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651473/products/P040.png"
+  },
+  {
+    "productId": "P041",
+    "name": "Alkaline Cartridge",
+    "category": "Filter",
+    "description": "Alkaline cartridge for purifiers with an alkaline stage.",
+    "retailPrice": 899,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651494/products/P041.png"
+  },
+  {
+    "productId": "P042",
+    "name": "Copper Add-On Cartridge",
+    "category": "Filter",
+    "description": "Copper add-on cartridge that gives a copper infusion to purified water.",
+    "retailPrice": 749,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651501/products/P042.png"
+  },
+  {
+    "productId": "P043",
+    "name": "SMPS Adaptor 24V",
+    "category": "Spare",
+    "description": "24V power adaptor for RO purifiers.",
+    "retailPrice": 799,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651505/products/P043.png"
+  },
+  {
+    "productId": "P044",
+    "name": "Solenoid Valve 24V",
+    "category": "Spare",
+    "description": "Inlet solenoid valve that opens and closes water supply to the purifier.",
+    "retailPrice": 449,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651508/products/P044.png"
+  },
+  {
+    "productId": "P045",
+    "name": "Float Switch",
+    "category": "Spare",
+    "description": "Float switch that stops the purifier when the tank is full.",
+    "retailPrice": 299,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651516/products/P045.png"
+  },
+  {
+    "productId": "P046",
+    "name": "RO Membrane Housing",
+    "category": "Spare",
+    "description": "Replacement housing for the RO membrane.",
+    "retailPrice": 699,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651520/products/P046.png"
+  },
+  {
+    "productId": "P047",
+    "name": "Purifier Tap",
+    "category": "Spare",
+    "description": "Replacement faucet for RO purifiers.",
+    "retailPrice": 249,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651525/products/P047.png"
+  },
+  {
+    "productId": "P048",
+    "name": "Flow Restrictor",
+    "category": "Spare",
+    "description": "Flow restrictor that keeps the correct reject water ratio.",
+    "retailPrice": 99,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651541/products/P048.png"
+  },
+  {
+    "productId": "P049",
+    "name": "Tubing 1/4 inch, 10 m",
+    "category": "Spare",
+    "description": "Food-grade 1/4 inch tubing for RO and filter connections.",
+    "retailPrice": 199,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651546/products/P049.png"
+  },
+  {
+    "productId": "P050",
+    "name": "Quick-Connect Fittings Set",
+    "category": "Spare",
+    "description": "Set of push-fit connectors for easy filter replacement.",
+    "retailPrice": 349,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651554/products/P050.png"
+  },
+  {
+    "productId": "P051",
+    "name": "Wall Mount Bracket",
+    "category": "Spare",
+    "description": "Metal wall bracket for fixing a purifier safely.",
+    "retailPrice": 399,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651557/products/P051.png"
+  },
+  {
+    "productId": "P052",
+    "name": "Digital TDS Meter",
+    "category": "Spare",
+    "description": "Handheld meter to check dissolved solids in water.",
+    "retailPrice": 499,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651561/products/P052.png"
+  },
+  {
+    "productId": "P053",
+    "name": "Non-Return Check Valve",
+    "category": "Spare",
+    "description": "Check valve that stops water from flowing back into the membrane.",
+    "retailPrice": 149,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651566/products/P053.png"
+  },
+  {
+    "productId": "P054",
+    "name": "Purifier Control Board (PCB)",
+    "category": "Spare",
+    "description": "Replacement control board for common RO purifiers.",
+    "retailPrice": 1499,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651569/products/P054.png"
+  },
+  {
+    "productId": "P055",
+    "name": "Storage Tank 12L",
+    "category": "Spare",
+    "description": "12-litre pressurised storage tank for RO purifiers.",
+    "retailPrice": 1599,
+    "imageUrl": "https://res.cloudinary.com/hoojjws1/image/upload/v1797651573/products/P055.png"
+  }
+]

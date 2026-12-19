@@ -34,3 +34,4 @@ dist-ssr
 *.p8
 *.key
 *firebase-adminsdk*.json
+scripts/serviceAccount.json

@@ -150,6 +150,11 @@ export async function sendOrderSms(phone, { orderId, itemCount, total, status })
   }
 
   try {
+    const statusMessage = status === "placed"
+      ? "has been placed successfully"
+      : `status is now ${String(status || "updated").replaceAll("_", " ")}`;
+    const itemLabel = `${itemCount} ${itemCount === 1 ? "item" : "items"}`;
+    const formattedTotal = `₹${Number(total || 0).toLocaleString("en-IN")}`;
     const response = await requestWithRetry("https://api.textbee.dev/api/v1/gateway/send-sms", {
       method: "POST",
       headers: {
@@ -158,7 +163,7 @@ export async function sendOrderSms(phone, { orderId, itemCount, total, status })
       },
       body: JSON.stringify({
         recipients: [recipient],
-        message: `Order #${orderId.slice(0, 8)} | ${itemCount} item(s) | ₹${Number(total || 0).toLocaleString("en-IN")} | ${status}`,
+        message: `PureFlow: Order #${orderId.slice(0, 8)} ${statusMessage}. ${itemLabel}; total ${formattedTotal}. Thank you for choosing PureFlow.`,
       }),
     });
     if (!response.ok) {
